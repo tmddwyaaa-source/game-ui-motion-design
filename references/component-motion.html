@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏控件动效参考</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #efeade; background: #11191b; font: 16px system-ui, sans-serif; }
+main { width: min(900px, 100%); margin: auto; padding: 28px; }
+h1 { font-size: clamp(26px, 4vw, 46px); margin: 0 0 24px; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+section + section { margin-top: 28px; }
+button { display: block; width: min(360px, 100%); min-height: 48px; text-align: left; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffe6ac; outline-offset: 5px; }
+
+/* Rigid component: the real switch owns its travel and state. */
+.relay { --throw: 0px; padding: 9px 12px; border: 2px solid #807060; background: #302922; color: #fff2d0; }
+.relay[aria-pressed="true"] { --throw: 50px; }
+.rail { display: block; width: 116px; height: 36px; margin-top: 9px; border: 1px solid #9c8d72; background: #151615; }
+.lever {
+  display: grid; place-items: center; width: 60px; height: 32px; font-weight: 800;
+  background: linear-gradient(#d7b885, #b19163); color: #272015;
+  border: 2px solid #f2d1a2; transform: translateX(var(--throw));
+  transition: transform 240ms cubic-bezier(.2,.8,.25,1);
+}
+.relay[aria-pressed="true"] .lever { background: #d7d799; }
+.relay:active .lever { transform: translateX(var(--throw)) translateY(2px); }
+
+/* Soft radio mask: the card itself supplies the aperture. */
+.signal { padding: 0; border: 2px solid #6c9ea2; background: #12272d; color: #d8ffff; }
+.signal-header { display: block; padding: 12px; border-bottom: 1px solid #6c9ea2; }
+.signal-window {
+  position: relative; display: grid; align-content: center; min-height: 108px; overflow: hidden; padding: 12px;
+  background: repeating-linear-gradient(0deg, transparent 0 9px, #95d9cb22 10px), #10232b;
+}
+.signal-window::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(108deg,#72d1c488,#285965 60%,#12272d 72%);
+  transform: translateX(0); transition: transform 440ms cubic-bezier(.15,.6,.2,1);
+  pointer-events: none;
+}
+.signal[aria-expanded="true"] .signal-window::after { transform: translateX(102%); }
+.signal-reading { opacity: 0; transition: opacity 160ms ease 0ms; }
+.signal[aria-expanded="true"] .signal-reading { opacity: 1; transition-delay: 140ms; }
+.signal-window strong, .signal-window span { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .lever, .signal-window::after, .signal-reading, .signal[aria-expanded="true"] .signal-reading { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>游戏控件动效参考</h1>
+  <section aria-labelledby="relayTitle">
+    <h2 id="relayTitle">机修车间 · 电闸</h2>
+    <button class="relay" type="button" aria-label="试验电闸" aria-pressed="false">
+      试验电闸 <span class="rail"><span class="lever" aria-hidden="true">断开</span></span>
+    </button>
+  </section>
+  <section aria-labelledby="signalTitle">
+    <h2 id="signalTitle">海底观测台 · 回波档案</h2>
+    <button class="signal" type="button" aria-expanded="false" aria-controls="echo">
+      <span class="signal-header">回波档案</span>
+      <span class="signal-window" id="echo">
+        <span class="signal-reading" aria-hidden="true"><strong>岩架回波</strong><span>深度 240 米</span></span>
+      </span>
+    </button>
+  </section>
+</main>
+<script>
+const relay = document.querySelector('.relay');
+const lever = relay.querySelector('.lever');
+relay.addEventListener('click', () => {
+  const engaged = relay.getAttribute('aria-pressed') !== 'true';
+  relay.setAttribute('aria-pressed', String(engaged));
+  lever.textContent = engaged ? '合闸' : '断开';
+});
+
+const signal = document.querySelector('.signal');
+const reading = signal.querySelector('.signal-reading');
+signal.addEventListener('click', () => {
+  const expanded = signal.getAttribute('aria-expanded') !== 'true';
+  signal.setAttribute('aria-expanded', String(expanded));
+  reading.setAttribute('aria-hidden', String(!expanded));
+});
+</script>
+</body>
+</html>
