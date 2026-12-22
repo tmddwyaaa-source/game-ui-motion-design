@@ -2,7 +2,9 @@
 
 游戏界面与动效设计 Skill。根据游戏的气质、材质和世界里的力量，构思按钮、卡片和开关的形态与运动，再把它们做成真正可操作的控件。
 
-当前版本 v1.1.0 · [更新记录](CHANGELOG.md)
+当前版本 v1.2.0 · [更新记录](CHANGELOG.md)
+
+[极坠线源码研读](references/fall-line-study.md) · [Messenger 源码研读](references/messenger-study.md)
 
 ## 从哪里读
 
