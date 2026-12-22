@@ -2,7 +2,12 @@
 
 游戏界面与动效设计 Skill。根据游戏的气质、材质和世界里的力量，构思按钮、卡片和开关的形态与运动，再把它们做成真正可操作的控件。
 
+当前版本 v1.1.0 · [更新记录](CHANGELOG.md)
+
 ## 从哪里读
+
+- [页面与场景](references/screen-motion.md) 讨论视觉身份、选择联动、镜头和输入交接。
+- [动态 HUD](references/dynamic-hud.md) 讨论信息优先级、前瞻提示、惯性与真实运行验收。
 
 - [SKILL.md](SKILL.md) 是 Skill 的入口，包含创意发散、组件实现和实测方法。
 - [组件设计与实现示例](references/component-design.md) 解释如何让外轮廓、文字与图标共同形变，以及如何交接给真实按钮。
